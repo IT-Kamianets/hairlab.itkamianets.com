@@ -45,8 +45,13 @@ h3 {
 p {
   color:var(--color-text-muted)}
 .site-header {
-  max-width:1440px;
-  margin:auto;
+  position:sticky;
+  top:0;
+  z-index:5;
+  width:100%;
+  max-width:none;
+  margin:0;
+  background:var(--color-background);
   min-height:94px;
   padding:22px 5%;
   display:flex;
@@ -991,7 +996,15 @@ input::file-selector-button {
   background: #272229;
   box-shadow: -12px -14px 0 -3px #272229;
 }
-.quote-text { display: block; min-height: 4.8em; position: relative; }
+.quote-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.8em;
+  position: relative;
+  text-align: center;
+  font-weight: 700;
+}
 .quote-accessible { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hero-mouth { transform-box: fill-box; transform-origin: center; }
 .hero-mouth.is-talking { animation: character-talk .22s ease-in-out infinite alternate; }
@@ -1002,4 +1015,71 @@ input::file-selector-button {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-mouth.is-talking { animation: none; }
+}
+
+/* Keep anchored content below the persistent navigation. */
+html { scroll-padding-top: calc(var(--header-height, 94px) + 16px); }
+.home-view .site-header {
+  box-shadow: none;
+  clip-path: none;
+}
+
+/* Optional winter layer never intercepts page interactions. */
+.snow-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 10px; flex-shrink: 0;
+  color: var(--color-text); background: transparent; border: 1px solid transparent; border-radius: 50%;
+}
+.snow-toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.snow-toggle[aria-pressed="true"] { background: var(--color-pink-soft); border-color: var(--color-text-muted); }
+.snow-toggle:hover { color: var(--color-focus); }
+.snow-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 6; }
+.snowflake {
+  position: absolute; left: var(--snow-x); top: -12px;
+  width: var(--snow-size); height: var(--snow-size); border-radius: 50%;
+  background: #fff; box-shadow: 0 0 2px #59718499; opacity: .75;
+  animation: snowfall var(--snow-speed) var(--snow-delay) linear infinite;
+}
+.snow-paused .snowflake { animation-play-state: paused; }
+@keyframes snowfall { to { transform: translate(20px, calc(100vh + 24px)); } }
+@media (prefers-reduced-motion: reduce) {
+  .snowflake { animation: none; top: var(--snow-y); opacity: .5; }
+}
+
+.snow-intensity {
+  display: grid; grid-template-columns: auto 110px; column-gap: 10px;
+  align-items: center; font-size: var(--font-size-min); line-height: 1.3;
+}
+.snow-intensity input[type="range"] {
+  grid-column: 2; grid-row: 1 / 3; width: 110px; min-height: 44px;
+  margin: 0; padding: 0; accent-color: var(--color-focus); cursor: pointer;
+}
+.snow-intensity-value { color: var(--color-text-muted); }
+.display-controls { flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .display-controls:has(.snow-intensity:not([hidden])) { width: 100%; justify-content: flex-end; }
+  .snow-intensity { flex-basis: 100%; grid-template-columns: 1fr minmax(100px, 140px); }
+  .snow-intensity input[type="range"] { width: 100%; }
+}
+
+/* The tree occupies the left gutter on wide screens, and its own space on mobile. */
+.winter-tree {
+  display: block;
+  width: 80px;
+  height: auto;
+  margin: 0 0 20px 5%;
+  pointer-events: none;
+  user-select: none;
+}
+@media (min-width: 1440px) {
+  .winter-tree {
+    position: fixed;
+    left: 12px;
+    bottom: 16px;
+    width: clamp(48px, calc((100vw - 1280px) / 2 - 24px), 150px);
+    max-height: 34vh;
+    margin: 0;
+    object-fit: contain;
+    z-index: 2;
+  }
 }

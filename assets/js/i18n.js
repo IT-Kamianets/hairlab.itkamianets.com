@@ -1,3 +1,4 @@
+import { initWinter } from './winter.js';
 import ukrainian from './locales/uk.js';
 export const languages = ['en', 'uk'];
 export function translate(text, language) {
@@ -85,6 +86,7 @@ export function initLocalization() {
     applyTheme(); updateControls(); save(); localize();
   });
   systemTheme.addEventListener('change', () => { applyTheme(); updateControls(); localize(); });
+  initWinter();
   applyTheme(); updateControls(); localize();
   return { localize, t: text => translate(text, language) };
 }

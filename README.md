@@ -9,23 +9,44 @@ HairLab helps you discover hairstyles and colors, collect your favorite looks, l
 ## Getting Started
 
 1. Choose your language with **UA / EN** and use the appearance button at the top of the site.
-2. Select **Try a new look** to open the assistant, or browse **Looks** to explore on your own.
+2. Select **Try a new look** to open the assistant, or browse **Explore looks** to explore on your own.
 3. Save hairstyles and colors you like to your collection.
 4. Compare a few options and show your shortlist to your stylist.
 
-Scroll down the homepage to discover featured looks and courses. Select the logo to return home.
-
-The homepage character follows your cursor with her eyes and displays short quotes in a speech bubble. Quotes change automatically after a five-second reading pause, together with the character’s hair color and skin tone. There is no manual next button. Reduced-motion mode disables typing, mouth, and eye animations while quotes and colors continue to change. The cycle pauses only while the browser tab is hidden. Quotes follow your selected language; mouth and typing animations respect reduced-motion settings. There is no audio playback.
+Scroll down the homepage to discover featured looks and courses. The full-width header stays at the top as you scroll. Select the logo to return home.
 
 ## Language and Appearance
 
-Select **UA** for Ukrainian or **EN** for English. The active language is underlined. Use the icon next to it to switch themes: the sun turns on light mode, and the moon turns on dark mode. Before you choose a theme, the site follows your device settings.
+Select **UA** for Ukrainian or **EN** for English. The active language is underlined. Use the theme icon to switch appearance: the sun turns on light mode, and the moon turns on dark mode. Before you choose a theme, the site follows your device settings.
 
 Your choices are saved in this browser. Switching languages does not clear completed fields or selected photos. Personal notes stay in the language you wrote them in.
 
+## Meet the Homepage Character
+
+The character follows your cursor with her open eyes and cycles through four cheerful expressions: a smile, laughter, a wink, and delight.
+
+- Quotes appear in a speech cloud in your selected language, with a typing effect and mouth animation.
+- After a five-second reading pause, the next quote appears automatically. There is no manual next button.
+- Hair color, skin tone, clothing color, and expression change together with each quote.
+- Quotes are visual only; there is no audio playback.
+
+With reduced motion enabled on your device, typing, mouth, and eye animations stop, but quotes and colors still change. The quote cycle pauses while the browser tab is hidden.
+
+## New Year Mode
+
+Select the **snowflake button** in the header to turn the seasonal decorations on or off:
+
+- Snowflakes appear across the site without blocking buttons or links.
+- The character wears a festive hat and an outfit that changes between seasonal colors.
+- A decorated tree appears on the left. On narrow screens, it sits near the footer to keep content clear.
+
+When snow is on, the **Snowfall intensity** slider offers three levels: **Light snowfall**, **Moderate snowfall**, and **Heavy snowfall**. Changing the level immediately adjusts the number and speed of snowflakes. You can also focus the slider and use the arrow keys.
+
+The enabled state and intensity are saved in this browser. Turning the mode off removes the snow and tree and restores the character’s regular outfit. With reduced motion enabled, snowflakes remain still.
+
 ## Exploring Hairstyles and Colors
 
-In **Looks**:
+In **Explore looks**:
 
 - Search for a name or keyword in English or Ukrainian.
 - Choose a hair length and texture to narrow the selection.
@@ -37,7 +58,7 @@ On-screen colors and illustrations are approximate. Actual results depend on you
 
 ## Finding Ideas with the Assistant
 
-1. Open **Assistant**.
+1. Open **Hair assistant**.
 2. Enter your natural and current color, texture, desired length, hair condition, and coloring history.
 3. Choose your goal and optionally select styles you like.
 4. Select **Find my inspiration**.
@@ -109,7 +130,7 @@ Open **Privacy & local data** at the bottom of the page to:
 - Reset saved looks, colors, boards, ratings, comparisons, and learning progress.
 - Separately delete all journal entries and their photos.
 
-Resetting your collection and learning progress does not change your language or appearance settings. You can also remove individual looks and journal entries in their respective sections.
+Resetting your collection and learning progress does not change your language, appearance, or snow settings. You can also remove individual looks and journal entries in their respective sections.
 
 **Clearing site data in your browser may permanently delete your saved information.** There is no built-in recovery, so keep original copies of important photos separately. Your data is not protected by a separate HairLab password: anyone with access to the same browser profile may be able to view it.
 
@@ -124,3 +145,6 @@ Resetting your collection and learning progress does not change your language or
 | The link does not copy automatically | Select it in the field and copy it using your browser's menu or Ctrl+C. |
 | My collection is missing on another device | Open the site in the browser where you created it. Synchronization is not available yet. |
 | My data is not being saved | Check that your browser allows local site storage and that there is free space. In private browsing, data may disappear when you close the window. |
+| I cannot see the snowfall slider | Turn on New Year mode with the snowflake button first. |
+| Snowflakes do not move | Check your device’s reduced-motion setting. Snow remains decorative and still when this setting is enabled. |
+| The next quote has not appeared yet | Keep the tab visible and wait five seconds after the current quote finishes appearing. |
