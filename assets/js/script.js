@@ -1,3 +1,4 @@
+import { initHeroCharacter } from './hero-character.js';
 import { initLocalization, translate } from './i18n.js';
 import { looks, colors, courses, recommend, profileAdvice } from './data.js';
 import { readState, saveState, clearState, journal } from './storage.js';
@@ -15,6 +16,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 const initial = readState();
 let state = initial.state;
 let routeVersion = 0;
+let cleanupCharacter = () => {};
 let urls = [];
 let toastTimer;
 const byId = id => document.getElementById(id);
@@ -206,6 +208,7 @@ function privacy() {
 }
 function notFound() { main.innerHTML = heading('A SMALL DETOUR','This chapter isn’t here.','The page or lesson you requested could not be found.') + '<a class="button" href="#home">Back to HairLab →</a>'; }
 function route() {
+  cleanupCharacter();
   routeVersion++; releaseUrls();
   const [path,query] = (location.hash.slice(1)||'home').split('?');
   const parts=path.split('/');
@@ -217,6 +220,7 @@ function route() {
   const routes={home,explore,assistant,tryon,collection,compare,learn:()=>learn(parts),timeline,privacy};
   document.querySelectorAll('.site-header a').forEach(a=>{ if(a.hash===`#${parts[0]}`) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   (Object.hasOwn(routes, parts[0]) ? routes[parts[0]] : notFound)();
+  if (parts[0] === 'home') cleanupCharacter = initHeroCharacter();
   localize();
   syncHeaderHeight();
   updateTitle();

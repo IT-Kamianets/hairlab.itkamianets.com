@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { looks, colors, courses, recommend, profileAdvice } from '../js/data.js';
-import { validateState, validEntry, readState, saveState } from '../js/storage.js';
-import { validatePhoto, MAX_PHOTO_SIZE } from '../js/media.js';
-import { services, capabilities } from '../js/api.js';
+import { looks, colors, courses, recommend, profileAdvice } from '../assets/js/data.js';
+import { validateState, validEntry, readState, saveState } from '../assets/js/storage.js';
+import { validatePhoto, MAX_PHOTO_SIZE } from '../assets/js/media.js';
+import { services, capabilities } from '../assets/js/api.js';
 const profile = { texture:'curly', length:'medium', current:'espresso', natural:'espresso', styles:[], condition:'good', history:'none', goal:'shape' };
 test('catalog references and lesson answers are consistent', () => {
   assert.equal(new Set(looks.map(l=>l.id)).size,looks.length);

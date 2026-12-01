@@ -1,6 +1,6 @@
 # HairLab integration boundaries
 
-**Status:** proposed contracts, not implemented endpoints. The static app makes no network API requests. `js/api.js` exposes disabled capabilities and rejects unavailable operations explicitly. Do not enable a capability flag until its consent-aware UI and backend are implemented and tested.
+**Status:** proposed contracts, not implemented endpoints. The static app makes no network API requests. `assets/js/api.js` exposes disabled capabilities and rejects unavailable operations explicitly. Do not enable a capability flag until its consent-aware UI and backend are implemented and tested.
 
 ## Existing local schemas
 

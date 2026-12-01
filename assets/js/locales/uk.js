@@ -9,6 +9,7 @@ export default {
   "My collection": "Моя колекція",
   "Language": "Мова",
   "Appearance": "Тема",
+  "Switch to": "Перемкнути на",
   "Light": "Світла",
   "Dark": "Темна",
   "System": "Системна",

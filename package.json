@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "check": "node --check js/script.js && node --check js/storage.js && node --check js/media.js && node --check js/data.js && node --check js/api.js && node --check js/i18n.js && node --check js/preferences.js && node --check js/not-found.js && node --check js/locales/uk.js"
+    "check": "node --check assets/js/hero-character.js && node --check assets/js/script.js && node --check assets/js/storage.js && node --check assets/js/media.js && node --check assets/js/data.js && node --check assets/js/api.js && node --check assets/js/i18n.js && node --check assets/js/preferences.js && node --check assets/js/not-found.js && node --check assets/js/locales/uk.js"
   }
 }

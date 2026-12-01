@@ -53,29 +53,38 @@ export function initLocalization() {
     observer.observe(document.body, { childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:attrs });
   }
   const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-  const languageSelect = document.getElementById('language-select');
-  const themeSelect = document.getElementById('theme-select');
-  languageSelect.value = language;
-  themeSelect.value = document.documentElement.dataset.themePreference;
+  const languageButtons = document.querySelectorAll('[data-language]');
+  const themeButton = document.getElementById('theme-toggle');
+  let themePreference = document.documentElement.dataset.themePreference || 'system';
+  const themeNames = { light: 'Light', dark: 'Dark', system: 'System' };
+  const nextTheme = () => document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  function updateControls() {
+    languageButtons.forEach(button => button.setAttribute('aria-pressed', button.dataset.language === language));
+    themeButton.setAttribute('aria-label', `Appearance: ${themeNames[themePreference]}. Switch to ${themeNames[nextTheme()]}`);
+    themeButton.title = `Switch to ${themeNames[nextTheme()]}`;
+  }
   function save() {
-    try { localStorage.setItem('hairlab.display.v1', JSON.stringify({ version:1, language, theme:themeSelect.value })); }
+    try { localStorage.setItem('hairlab.display.v1', JSON.stringify({ version:1, language, theme:themePreference })); }
     catch { document.getElementById('status').textContent = translate('Browser storage is unavailable or full. Changes work in this tab but may not survive a reload.', language); }
   }
   function applyTheme() {
-    const preference = themeSelect.value;
+    const preference = themePreference;
     const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
     document.documentElement.dataset.themePreference = preference;
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#19171B' : '#FFF9FC');
   }
-  languageSelect.addEventListener('change', () => {
-    language = languageSelect.value;
+  languageButtons.forEach(button => button.addEventListener('click', () => {
+    language = button.dataset.language;
     document.documentElement.lang = language;
-    save(); localize();
+    updateControls(); save(); localize();
     document.dispatchEvent(new Event('languagechange'));
+  }));
+  themeButton.addEventListener('click', () => {
+    themePreference = nextTheme();
+    applyTheme(); updateControls(); save(); localize();
   });
-  themeSelect.addEventListener('change', () => { applyTheme(); save(); });
-  systemTheme.addEventListener('change', applyTheme);
-  applyTheme(); localize();
+  systemTheme.addEventListener('change', () => { applyTheme(); updateControls(); localize(); });
+  applyTheme(); updateControls(); localize();
   return { localize, t: text => translate(text, language) };
 }
