@@ -1,3 +1,16 @@
 READMEUA.md
 /docs/
 /tests/
+
+# Capacitor dependencies and build artifacts
+node_modules/
+www/
+*.apk
+*.aab
+
+# Private signing material
+*.jks
+*.keystore
+*.p12
+key.properties
+release.properties

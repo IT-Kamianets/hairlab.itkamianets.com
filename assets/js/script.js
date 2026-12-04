@@ -1,3 +1,4 @@
+import { initHeaderMenu } from './header-menu.js';
 import { initHeroCharacter } from './hero-character.js';
 import { initLocalization, translate } from './i18n.js';
 import { looks, colors, courses, recommend, profileAdvice } from './data.js';
@@ -6,6 +7,7 @@ import { portrait, validatePhoto } from './media.js';
 import { capabilities } from './api.js';
 const main = document.querySelector('main');
 const { localize, t } = initLocalization();
+initHeaderMenu();
 // Header height changes with viewport width and language; avoid hard-coded
 // offsets so the following section always starts below the opening viewport.
 const header = document.querySelector('.site-header');
@@ -128,7 +130,8 @@ function compare() {
   byId('clear-comparison')?.addEventListener('click', () => { state.compare=[]; persist(); compare(); });
   byId('share-consent').addEventListener('change', e => { byId('share').disabled = !e.target.checked; if(!e.target.checked) byId('share-result').hidden = true; });
   byId('share').addEventListener('click', () => {
-    const url = new URL(location.href); url.search = ''; url.hash = `compare?looks=${ids.join(',')}`;
+    const shareBase = window.Capacitor?.isNativePlatform?.() ? 'https://hairlab.itkamianets.com/' : location.href;
+    const url = new URL(shareBase); url.search = ''; url.hash = `compare?looks=${ids.join(',')}`;
     byId('share-url').value = url.href; byId('share-result').hidden = false; notify('Catalog-only comparison link created.');
   });
   byId('copy-link').addEventListener('click', async () => { try { await navigator.clipboard.writeText(byId('share-url').value); notify('Link copied.'); } catch { byId('share-url').select(); notify('Copy the selected link with your browser’s copy command.'); } });

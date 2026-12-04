@@ -4,7 +4,17 @@
 
 HairLab helps you discover hairstyles and colors, collect your favorite looks, learn about hair care, and keep a record of your transformations. No account is required.
 
-> Recommendations currently use your answers and the catalog. AI photo try-on and friend voting are not available yet. Illustrations show styling ideas, not transformations of your own hair.
+Recommendations currently use your answers and the catalog. AI photo try-on and friend voting are not available yet. Illustrations show styling ideas, not transformations of your own hair.
+
+## Install on Android from GitHub
+
+Android APK downloads will be available on the [GitHub Releases page](https://github.com/IT-Kamianets/hairlab.itkamianets.com/releases) once a release is published. Version 1.0.2 has been built locally; its GitHub upload is pending.
+
+1. Open the Releases page on your Android phone and select a published release.
+2. Expand **Assets** and download the file ending in `-release.apk`. The source-code ZIP is not an Android installer.
+3. Open the downloaded APK and follow Android's installation prompts. Android 8.0 or newer is required.
+
+Release 1.0.2 uses a different signing certificate from the earlier debug APK. It cannot update that debug installation directly. Removing the debug app deletes its local data, so preserve important photos and notes before switching. Keep Play Protect enabled; a GitHub download is not a Google Play review.
 
 ## Getting Started
 
@@ -12,6 +22,8 @@ HairLab helps you discover hairstyles and colors, collect your favorite looks, l
 2. Select **Try a new look** to open the assistant, or browse **Explore looks** to explore on your own.
 3. Save hairstyles and colors you like to your collection.
 4. Compare a few options and show your shortlist to your stylist.
+
+On phones and tablets (up to 1200 px wide), tap the menu button next to the logo to access navigation, My collection, language, and appearance controls. Choose a section to close the menu, or close it with the menu button, Escape, or a tap outside the header.
 
 Scroll down the homepage to discover featured looks and courses. The full-width header stays at the top as you scroll. Select the logo to return home.
 

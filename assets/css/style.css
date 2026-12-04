@@ -1083,3 +1083,45 @@ html { scroll-padding-top: calc(var(--header-height, 94px) + 16px); }
     z-index: 2;
   }
 }
+
+/* One shared navigation panel for phone, tablet, and desktop. */
+.header-menu { display: contents; }
+.header-menu[hidden] { display: none; }
+.menu-toggle { display: none; }
+@media (max-width: 1200px) {
+  .site-header { min-height: 76px; flex-wrap: nowrap; justify-content: space-between; }
+  .menu-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; flex-shrink: 0; margin-left: auto; padding: 12px;
+    border: 1px solid var(--color-border); border-radius: 14px;
+    background: var(--color-surface); color: var(--color-text);
+  }
+  .menu-toggle:hover, .menu-toggle[aria-expanded="true"] { background: var(--color-pink-soft); }
+  .menu-toggle svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+  .menu-close, .menu-toggle[aria-expanded="true"] .menu-lines { display: none; }
+  .menu-toggle[aria-expanded="true"] .menu-close { display: block; }
+  .header-menu {
+    position: absolute; top: 100%; left: 0; right: 0;
+    display: flex; flex-direction: column; gap: 16px; padding: 20px 5% 24px;
+    max-height: calc(100dvh - var(--header-height, 94px)); overflow-y: auto;
+    background: var(--color-background); border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow); overscroll-behavior: contain;
+  }
+  .site-header .header-menu nav {
+    display: flex; flex-direction: column; flex-wrap: nowrap;
+    order: 0; flex: none; gap: 4px; width: 100%; overflow: visible;
+  }
+  .site-header .header-menu nav a {
+    display: block; min-height: 48px; padding: 12px 16px; border-radius: 12px;
+  }
+  .site-header .header-menu nav a:hover,
+  .site-header .header-menu nav a[aria-current="page"] { background: var(--color-pink-soft); box-shadow: none; }
+  .site-header .header-menu .collection-link { margin: 0; padding: 12px 16px; min-height: 48px; border-top: 1px solid var(--color-border); }
+  .header-menu .collection-link span:not(.count) { display: inline; }
+  .header-menu .count { margin-left: auto; }
+  .header-menu .display-controls {
+    order: 0; width: 100%; margin: 0; padding: 12px 16px 0; flex-wrap: wrap;
+    justify-content: flex-start; gap: 16px; border-top: 1px solid var(--color-border);
+  }
+  .header-menu .snow-intensity { flex-basis: 100%; grid-template-columns: 1fr minmax(100px, 140px); }
+}

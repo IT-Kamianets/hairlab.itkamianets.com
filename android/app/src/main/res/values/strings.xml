@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">HairLab</string>
+    <string name="title_activity_main">HairLab</string>
+    <string name="package_name">com.itkamianets.hairlab</string>
+    <string name="custom_url_scheme">com.itkamianets.hairlab</string>
+</resources>

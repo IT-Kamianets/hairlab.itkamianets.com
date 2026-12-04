@@ -1,4 +1,6 @@
 export default {
+  "Open menu": "Відкрити меню",
+  "Close menu": "Закрити меню",
   "Skip to content": "Перейти до вмісту",
   "HairLab home": "Головна HairLab",
   "Main navigation": "Основна навігація",
